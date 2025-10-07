@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking Pro - Smart Parking Management</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --border-radius: 8px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 2;
+            color: var(--dark);
+            background-color: black;
+            overflow-x: hidden;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        #H3D{
+            color: white;
+        }
+        #H2{
+            color: black;
+        }
+        #H3{
+            color: black;
+        }
+        #H1{
+            color: black;
+        }
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            margin-bottom: 1rem;
+            color: white;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        header {
+            background-color: black ;
+            color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            width: 100%;
+            position: fixed;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        main {
+            min-height: calc(100vh - 140px);
+            padding: 0;
+        }
+
+        .landing-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 2rem 0;
+            position: relative;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+            min-height: 100vh;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-section {
+            background: url("https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExZm82aDI4aWl2dGowc2JvaDRxZnNyaGh4MHl3bGVwc2VxdnhteDBwciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/F3Iqyz9uPB16RqrlfP/giphy.gif") no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" opacity="0.1"><polygon fill="white" points="0,1000 1000,0 1000,1000"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            color: whitesmoke;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            font-weight: 600;
+            color: black;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Cards */
+        .card {
+            margin-top: 100px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            margin-bottom: -2.5rem;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-header {
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--gray-light);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .error {
+            color: var(--danger);
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: black;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            color: black;
+            background-color: white;
+        }
+
+        .btn-success {
+            background-color: black;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #0da271;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #dc2626;
+        }
+
+        .btn-warning {
+            background-color: white;
+            color: black;
+        }
+
+        .btn-warning:hover {
+            background-color: #64748b;
+        }
+
+        .btn-info {
+            background-color: black;
+            color: white;
+        }
+
+        .btn-info:hover {
+            background-color: #0da271;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: black;
+        }
+
+        .btn-lg {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .badge-danger {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .badge-warning {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .badge-info {
+            background-color: rgba(59, 130, 246, 0.1);
+            color: var(--info);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            text-align: left;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.875rem;
+        }
+
+        .slots-container {
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .slot {
+            height: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .slot.available {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 2px solid var(--success);
+        }
+
+        .slot.occupied {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 2px solid var(--danger);
+        }
+
+        .slot.selected {
+            background-color: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .toast-container {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 1000;
+        }
+
+        .toast {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 1rem 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            min-width: 300px;
+            transform: translateX(400px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .toast-success {
+            border-left: 4px solid var(--success);
+        }
+
+        .toast-error {
+            border-left: 4px solid var(--danger);
+        }
+
+        .toast-icon {
+            font-size: 1.5rem;
+        }
+
+        .toast-success .toast-icon {
+            color: var(--success);
+        }
+
+        .toast-error .toast-icon {
+            color: var(--danger);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.9);
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-light);
+            display: flex;
+            justify-content: between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--gray-light);
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .bill {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .bill-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--gray-light);
+        }
+
+        .bill-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .bill-table {
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+
+        .bill-table th,
+        .bill-table td {
+            padding: 0.75rem;
+        }
+
+        .bill-total {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        .bill-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .features-section {
+            background-color: black;
+            color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            font-size: 1.2rem;
+            color: white;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background-color: black;
+            color: white;
+            padding: 2rem 0;
+            margin-top: 2rem;
+            border-top: 3px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: black;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: var(--shadow);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .bill-details {
+                grid-template-columns: 1fr;
+            }
+
+            .bill-actions {
+                flex-direction: column;
+            }
+
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+
+            header,
+            footer,
+            .no-print {
+                display: none !important;
+            }
+
+            .bill {
+                box-shadow: none;
+                padding: 0;
+            }
+
+            body {
+                background: white;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <span>PMS</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#parking" class="nav-link">Parking</a></li>
+                    <li><a href="#bill" class="nav-link">Billing</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <button class="mobile-menu-btn">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="page active">
+            <div class="landing-section hero-section">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Smart Parking Management</h1>
+                        <p class="hero-subtitle">Efficient, automated parking solutions for modern cities and businesses
+                        </p>
+                        <div class="hero-actions">
+                            <a href="#parking" class="btn btn-outline btn-lg">Manage Parking</a>
+                            <a href="#bill" class="btn btn-primary btn-lg">Generate Bill</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="landing-section features-section">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Why Choose Parking Pro?</h2>
+                        <p>Our comprehensive parking management system offers everything you need to streamline your
+                            parking operations</p>
+                    </div>
+
+                    <div class="grid grid-3">
+                        <div class="feature-card">
+                            <div class="feature-icon">🚗</div>
+                            <h3 class="feature-title">Real-Time Monitoring</h3>
+                            <p>Track parking availability in real-time with our intuitive dashboard</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">💳</div>
+                            <h3 class="feature-title">Automated Billing</h3>
+                            <p>Generate invoices automatically with accurate calculations and tax compliance</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📊</div>
+                            <h3 class="feature-title">Advanced Analytics</h3>
+                            <p>Gain insights with detailed reports on occupancy, revenue, and trends</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🔒</div>
+                            <h3 class="feature-title">Secure Access</h3>
+                            <p>Ensure safe entry and exit with smart authentication and role-based access control</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="landing-section">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Parking Overview</h2>
+                        <p>Monitor your parking facility at a glance</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="total-slots">0</div>
+                            <div class="stat-label">Total Slots</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="occupied-slots">0</div>
+                            <div class="stat-label">Occupied Slots</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="available-slots">0</div>
+                            <div class="stat-label">Available Slots</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="occupancy-rate">0%</div>
+                            <div class="stat-label">Occupancy Rate</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-3">
+                        <div class="card">
+                            <h3 id="H3">Check In Vehicle</h3>
+                            <p>Register a new vehicle entry to the parking facility.</p>
+                            <a href="#parking" class="btn btn-primary">Check In</a>
+                        </div>
+                        <div class="card">
+                            <h3 id="H3" >Active Parkings</h3>
+                            <p>View currently parked vehicles and manage them.</p>
+                            <a href="#parking" class="btn btn-info">View Parkings</a>
+                        </div>
+                        <div class="card">
+                            <h3 id="H3">Generate Bill</h3>
+                            <p>Create and print parking bills for vehicles.</p>
+                            <a href="#bill" class="btn btn-success">Generate Bill</a>
+                        </div>
+                        <div class="card">
+                            <h3 id="H3">Check Out Vehicle</h3>
+                            <p>Record a vehicle’s exit and update parking status.</p>
+                            <a href="#parking" class="btn btn-success">Check Out</a>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 id="H2">Recent Activity</h2>
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Ticket ID</th>
+                                        <th>Vehicle No.</th>
+                                        <th>Check In</th>
+                                        <th>Duration</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-activity">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="parking" class="page">
+            <div class="landing-section">
+                <div class="container">
+
+                    <div class="grid grid-2">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 id="H2">Check In Vehicle</h2>
+                            </div>
+                            <form id="checkin-form">
+                                <div class="form-group">
+                                    <label for="vehicle-type">Vehicle Type</label>
+                                    <div class="radio-group">
+                                        <div class="radio-option">
+                                            <input type="radio" id="car" name="vehicle-type" value="car" checked>
+                                            <label for="car">Car</label>
+                                        </div>
+                                        <div class="radio-option">
+                                            <input type="radio" id="bike" name="vehicle-type" value="bike">
+                                            <label for="bike">Bike</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="vehicle-number">Vehicle Number</label>
+                                    <input type="text" id="vehicle-number" class="form-control"
+                                        placeholder="e.g. DL01AB1234" required>
+                                    <div class="error" id="vehicle-number-error">Please enter a valid vehicle number
+                                        (e.g. DL01AB1234)</div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="location">Location</label>
+                                    <select id="location" class="form-control" required>
+                                        <option value="">Select Location</option>
+                                        <option value="Basement A">Basement A</option>
+                                        <option value="Basement B">Basement B</option>
+                                        <option value="Ground Floor">Ground Floor</option>
+                                        <option value="First Floor">First Floor</option>
+                                        <option value="Outdoor">Outdoor</option>
+                                        <option value="other">Other (Specify)</option>
+                                    </select>
+                                    <input type="text" id="custom-location" class="form-control"
+                                        placeholder="Specify location" style="display: none; margin-top: 0.5rem;">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="checkin-time">Date & Time of Entry</label>
+                                    <input type="datetime-local" id="checkin-time" class="form-control" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Parking Slot</label>
+                                    <div id="slots-container" class="slots-container">
+                                    </div>
+                                    <div class="error" id="slot-error">Please select an available parking slot</div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="notes">Notes (Optional)</label>
+                                    <textarea id="notes" class="form-control" rows="3"
+                                        placeholder="Any additional notes..."></textarea>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">Check In Vehicle</button>
+                            </form>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 id="H2">Active Parkings</h2>
+                                <input type="text" id="search-parking" class="form-control"
+                                    placeholder="Search by vehicle number..." style="width: auto;">
+                            </div>
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Ticket ID</th>
+                                            <th>Vehicle</th>
+                                            <th>Slot</th>
+                                            <th>Duration</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="active-parkings">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="bill" class="page">
+            <div class="landing-section">
+                <div class="container">
+
+                    <div class="grid grid-2">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 id="H2">Invoice History</h2>
+                                <input type="text" id="search-invoice" class="form-control"
+                                    placeholder="Search by vehicle or ticket..." style="width: auto;">
+                            </div>
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Invoice ID</th>
+                                            <th>Vehicle</th>
+                                            <th>Date</th>
+                                            <th>Amount</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="invoice-history">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 id="H2">Bill Preview</h2>
+                            </div>
+                            <div id="bill-preview" class="bill">
+                                <div class="bill-header">
+                                    <h1 id="H1">Parking Pro</h1>
+                                    <p>Smart Parking Solutions</p>
+                                    <p>Invoice</p>
+                                </div>
+
+                                <div class="bill-details">
+                                    <div>
+                                        <p><strong>Invoice No:</strong> <span id="preview-invoice-id">-</span></p>
+                                        <p><strong>Ticket ID:</strong> <span id="preview-ticket-id">-</span></p>
+                                        <p><strong>Vehicle No:</strong> <span id="preview-vehicle-number">-</span></p>
+                                        <p><strong>Vehicle Type:</strong> <span id="preview-vehicle-type">-</span></p>
+                                    </div>
+                                    <div>
+                                        <p><strong>Date:</strong> <span id="preview-date">-</span></p>
+                                        <p><strong>Location:</strong> <span id="preview-location">-</span></p>
+                                        <p><strong>Slot:</strong> <span id="preview-slot">-</span></p>
+                                        <p><strong>Payment Status:</strong> <span
+                                                id="preview-payment-status">Unpaid</span></p>
+                                    </div>
+                                </div>
+
+                                <table class="bill-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Description</th>
+                                            <th>Hours</th>
+                                            <th>Rate</th>
+                                            <th>Amount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Parking Charges</td>
+                                            <td id="preview-hours">0</td>
+                                            <td id="preview-rate">₹0</td>
+                                            <td id="preview-base-amount">₹0</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Tax (18%)</td>
+                                            <td>-</td>
+                                            <td>-</td>
+                                            <td id="preview-tax">₹0</td>
+                                        </tr>
+                                        <tr class="bill-total">
+                                            <td colspan="3"><strong>Total Amount</strong></td>
+                                            <td id="preview-total">₹0</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                                <div class="bill-details">
+                                    <div>
+                                        <p><strong>Check In:</strong> <span id="preview-checkin">-</span></p>
+                                        <p><strong>Check Out:</strong> <span id="preview-checkout">-</span></p>
+                                        <p><strong>Duration:</strong> <span id="preview-duration">-</span></p>
+                                    </div>
+                                </div>
+
+                                <div class="bill-actions no-print">
+                                    <button id="generate-pdf" class="btn btn-primary">💵</button>
+                                    <button id="print-bill" class="btn btn-info">Print Bill</button>
+                                    <button id="copy-bill" class="btn btn-success">Copy Text</button>
+                                     <button id="email-bill" class="btn btn-warning">Email Bill</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="page">
+            <div class="landing-section">
+                <div class="container">
+                    <div class="card">
+                        <h1 id="H1">About Parking Pro</h1>
+                        <p>Parking Pro is a comprehensive parking management system designed to streamline parking
+                            operations for businesses and municipalities.</p>
+
+                        <h2 id="H2">Our Mission</h2>
+                        <p>To provide efficient, reliable, and user-friendly parking solutions that enhance the parking
+                            experience for both operators and customers.</p>
+
+                        <h2 id="H2">Features</h2>
+                        <ul>
+                            <li>Real-time parking slot monitoring</li>
+                            <li>Automated billing and invoice generation</li>
+                            <li>Vehicle tracking and management</li>
+                            <li>Comprehensive reporting and analytics</li>
+                            <li>Mobile-friendly interface</li>
+                        </ul>
+
+                        <h2 id="H2">Benefits</h2>
+                        <ul>
+                            <li>Increased operational efficiency</li>
+                            <li>Reduced manual errors</li>
+                            <li>Improved customer satisfaction</li>
+                            <li>Enhanced revenue tracking</li>
+                            <li>Scalable solution for any parking facility size</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="page">
+            <div class="landing-section">
+                <div class="container">
+                    <div class="card">
+                        <h1 id="H1">Contact Us</h1>
+                        <p>Get in touch with us for any queries or support.</p>
+
+                        <form id="contact-form">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" class="form-control" required>
+                                <div class="error" id="name-error">Please enter your name</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" class="form-control" required>
+                                <div class="error" id="email-error">Please enter a valid email address</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" class="form-control" rows="5" required></textarea>
+                                <div class="error" id="message-error">Please enter your message</div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+
+                    <div class="grid grid-3">
+                        <div class="card">
+                            <h3 id="H3">Visit Us</h3>
+                            <p>123 Parking Street<br>New Delhi, DL 110001<br>India</p>
+                        </div>
+
+                        <div class="card">
+                            <h3 id="H3">Call Us</h3>
+                            <p>+91 98765 43210<br>+91 11 2345 6789</p>
+                        </div>
+
+                        <div class="card">
+                            <h3 id="H3">Email Us</h3>
+                            <p>info@parkingpro.com<br>support@parkingpro.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="H2">Check Out Vehicle</h2>
+                <button class="close-btn" id="close-checkout-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="checkout-form">
+                    <input type="hidden" id="checkout-ticket-id">
+                    <div class="form-group">
+                        <label for="checkout-time">Check Out Time</label>
+                        <input type="datetime-local" id="checkout-time" class="form-control" required>
+                    </div>
+                    <div id="checkout-summary">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-checkout">Cancel</button>
+                <button class="btn btn-primary" id="confirm-checkout">Confirm Check Out</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="H2">Check In Successful</h2>
+                <button class="close-btn" id="close-success-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; padding: 1rem;">
+                    <div style="font-size: 3rem; color: var(--success); margin-bottom: 1rem;">✅</div>
+                    <h3 id="H3">Vehicle Checked In Successfully!</h3>
+                    <p>Ticket ID: <strong id="success-ticket-id"></strong></p>
+                    <p>Vehicle: <strong id="success-vehicle-number"></strong></p>
+                    <p>Slot: <strong id="success-slot"></strong></p>
+                    <p>Check In: <strong id="success-checkin"></strong></p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="close-success">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 id="H3D">Parking Pro</h3>
+                    <p>Smart parking management solutions for modern cities.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3 id="H3D">Quick Links</h3>
+                    <ul style="list-style: none;">
+                        <li><a href="#home" style="color: white; text-decoration: none;">Home</a></li>
+                        <li><a href="#parking" style="color: white; text-decoration: none;">Parking</a></li>
+                        <li><a href="#bill" style="color: white; text-decoration: none;">Billing</a></li>
+                        <li><a href="#about" style="color: white; text-decoration: none;">About</a></li>
+                        <li><a href="#contact" style="color: white; text-decoration: none;">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3 id="H3D">Contact Info</h3>
+                    <p>123 Parking Street, New Delhi, India</p>
+                    <p>+91 98765 43210</p>
+                    <p>info@parkingpro.com</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2023 Parking Pro. All rights reserved.</p>
+                <button id="reset-demo" class="btn btn-sm btn-warning" style="margin-top: 1rem;">Reset Demo Data</button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const RATES = {
+            car: {
+                firstHour: 50,
+                subsequentHour: 30
+            },
+            bike: {
+                firstHour: 20,
+                subsequentHour: 10
+            }
+        };
+
+        const TAX_RATE = 18; // 18% GST
+
+        const LOCATIONS = {
+            'Basement A': 20,
+            'Basement B': 25,
+            'Ground Floor': 15,
+            'First Floor': 30,
+            'Outdoor': 50
+        };
+
+        const VEHICLE_NUMBER_PATTERN = /^[A-Z]{2}\d{1,2}[A-Z]{1,2}\d{1,4}$/;
+
+        const STORAGE_KEYS = {
+            PARKINGS: 'parkingPro_parkings',
+            INVOICES: 'parkingPro_invoices',
+            SLOTS: 'parkingPro_slots'
+        };
+
+        let state = {
+            parkings: [],
+            invoices: [],
+            slots: initializeSlots()
+        };
+
+        document.addEventListener('DOMContentLoaded', function () {
+            loadData();
+            initializeRouting();
+            initializeEventListeners();
+            renderDashboard();
+            renderParkingForm();
+            renderActiveParkings();
+            renderInvoiceHistory();
+            updateLiveTimers();
+
+            document.getElementById('checkin-time').value = getCurrentDateTime();
+        });
+
+        function initializeSlots() {
+            let slots = {};
+
+            for (const [location, capacity] of Object.entries(LOCATIONS)) {
+                slots[location] = {};
+                for (let i = 1; i <= capacity; i++) {
+                    slots[location][i] = {
+                        available: true,
+                        ticketId: null
+                    };
+                }
+            }
+
+            return slots;
+        }
+
+        function loadData() {
+            const storedParkings = localStorage.getItem(STORAGE_KEYS.PARKINGS);
+            if (storedParkings) {
+                state.parkings = JSON.parse(storedParkings);
+            }
+
+            const storedInvoices = localStorage.getItem(STORAGE_KEYS.INVOICES);
+            if (storedInvoices) {
+                state.invoices = JSON.parse(storedInvoices);
+            }
+
+            const storedSlots = localStorage.getItem(STORAGE_KEYS.SLOTS);
+            if (storedSlots) {
+                state.slots = JSON.parse(storedSlots);
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem(STORAGE_KEYS.PARKINGS, JSON.stringify(state.parkings));
+            localStorage.setItem(STORAGE_KEYS.INVOICES, JSON.stringify(state.invoices));
+            localStorage.setItem(STORAGE_KEYS.SLOTS, JSON.stringify(state.slots));
+        }
+
+        function initializeRouting() {
+            window.addEventListener('hashchange', handleRouteChange);
+
+            handleRouteChange();
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = this.getAttribute('href').substring(1);
+                    window.location.hash = target;
+                });
+            });
+
+            document.querySelector('.mobile-menu-btn').addEventListener('click', function () {
+                document.querySelector('.nav-links').classList.toggle('active');
+            });
+        }
+
+        function handleRouteChange() {
+            const hash = window.location.hash.substring(1) || 'home';
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${hash}`) {
+                    link.classList.add('active');
+                }
+            });
+
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(hash).classList.add('active');
+
+            document.querySelector('.nav-links').classList.remove('active');
+
+            if (hash === 'home') {
+                renderDashboard();
+            } else if (hash === 'parking') {
+                renderParkingForm();
+                renderActiveParkings();
+            } else if (hash === 'bill') {
+                renderInvoiceHistory();
+            }
+        }
+
+        function initializeEventListeners() {
+            document.getElementById('checkin-form').addEventListener('submit', handleCheckIn);
+
+            document.getElementById('location').addEventListener('change', function () {
+                const customLocation = document.getElementById('custom-location');
+                if (this.value === 'other') {
+                    customLocation.style.display = 'block';
+                    customLocation.required = true;
+                } else {
+                    customLocation.style.display = 'none';
+                    customLocation.required = false;
+                }
+                renderParkingForm();
+            });
+
+            document.getElementById('search-parking').addEventListener('input', renderActiveParkings);
+            document.getElementById('search-invoice').addEventListener('input', renderInvoiceHistory);
+
+            document.getElementById('close-checkout-modal').addEventListener('click', closeCheckoutModal);
+            document.getElementById('cancel-checkout').addEventListener('click', closeCheckoutModal);
+            document.getElementById('confirm-checkout').addEventListener('click', confirmCheckout);
+
+            document.getElementById('close-success-modal').addEventListener('click', closeSuccessModal);
+            document.getElementById('close-success').addEventListener('click', closeSuccessModal);
+
+            document.getElementById('contact-form').addEventListener('submit', handleContactSubmit);
+
+            document.getElementById('generate-pdf').addEventListener('click', generatePDF);
+            document.getElementById('print-bill').addEventListener('click', printBill);
+            document.getElementById('copy-bill').addEventListener('click', copyBillToClipboard);
+            document.getElementById('email-bill').addEventListener('click', emailBill);
+
+            document.getElementById('reset-demo').addEventListener('click', resetDemoData);
+        }
+
+        function renderDashboard() {
+            const totalSlots = Object.values(LOCATIONS).reduce((sum, capacity) => sum + capacity, 0);
+            const occupiedSlots = state.parkings.filter(p => !p.checkedOut).length;
+            const availableSlots = totalSlots - occupiedSlots;
+            const occupancyRate = totalSlots > 0 ? Math.round((occupiedSlots / totalSlots) * 100) : 0;
+
+            document.getElementById('total-slots').textContent = totalSlots;
+            document.getElementById('occupied-slots').textContent = occupiedSlots;
+            document.getElementById('available-slots').textContent = availableSlots;
+            document.getElementById('occupancy-rate').textContent = `${occupancyRate}%`;
+
+            const recentActivity = document.getElementById('recent-activity');
+            recentActivity.innerHTML = '';
+
+            const recentParkings = [...state.parkings]
+                .sort((a, b) => new Date(b.checkInTime) - new Date(a.checkInTime))
+                .slice(0, 5);
+
+            if (recentParkings.length === 0) {
+                recentActivity.innerHTML = '<tr><td colspan="5" style="text-align: center;">No recent activity</td></tr>';
+                return;
+            }
+
+            recentParkings.forEach(parking => {
+                const row = document.createElement('tr');
+                const duration = parking.checkedOut ?
+                    formatDuration(new Date(parking.checkOutTime) - new Date(parking.checkInTime)) :
+                    'Active';
+
+                row.innerHTML = `
+                    <td>${parking.ticketId}</td>
+                    <td>${parking.vehicleNumber}</td>
+                    <td>${formatDateTime(parking.checkInTime)}</td>
+                    <td>${duration}</td>
+                    <td>${parking.checkedOut ?
+                        '<span class="badge badge-success">Checked Out</span>' :
+                        '<span class="badge badge-warning">Active</span>'}</td>
+                `;
+                recentActivity.appendChild(row);
+            });
+        }
+
+        function renderParkingForm() {
+            const locationSelect = document.getElementById('location');
+            const selectedLocation = locationSelect.value === 'other' ?
+                document.getElementById('custom-location').value :
+                locationSelect.value;
+
+            const slotsContainer = document.getElementById('slots-container');
+            slotsContainer.innerHTML = '';
+
+            if (!selectedLocation || selectedLocation === 'other') {
+                slotsContainer.innerHTML = '<p>Please select a location to view available slots</p>';
+                return;
+            }
+
+            const locationSlots = state.slots[selectedLocation] || {};
+            let availableCount = 0;
+
+            for (const [slotNumber, slot] of Object.entries(locationSlots)) {
+                const slotElement = document.createElement('div');
+                slotElement.className = `slot ${slot.available ? 'available' : 'occupied'}`;
+                slotElement.textContent = slotNumber;
+                slotElement.dataset.slot = slotNumber;
+
+                if (slot.available) {
+                    availableCount++;
+                    slotElement.addEventListener('click', function () {
+                        document.querySelectorAll('.slot.selected').forEach(s => {
+                            s.classList.remove('selected');
+                        });
+
+                        this.classList.add('selected');
+                    });
+                }
+
+                slotsContainer.appendChild(slotElement);
+            }
+
+            const infoElement = document.createElement('div');
+            infoElement.style.marginTop = '1rem';
+            infoElement.textContent = `${availableCount} slots available out of ${Object.keys(locationSlots).length}`;
+            slotsContainer.appendChild(infoElement);
+        }
+
+        function renderActiveParkings() {
+            const activeParkingsTable = document.getElementById('active-parkings');
+            const searchTerm = document.getElementById('search-parking').value.toLowerCase();
+
+            activeParkingsTable.innerHTML = '';
+
+            const activeParkings = state.parkings.filter(p =>
+                !p.checkedOut &&
+                (p.vehicleNumber.toLowerCase().includes(searchTerm) ||
+                    p.ticketId.toLowerCase().includes(searchTerm))
+            );
+
+            if (activeParkings.length === 0) {
+                activeParkingsTable.innerHTML = '<tr><td colspan="5" style="text-align: center;">No active parkings</td></tr>';
+                return;
+            }
+
+            activeParkings.forEach(parking => {
+                const row = document.createElement('tr');
+                const duration = calculateDuration(parking.checkInTime, new Date());
+
+                row.innerHTML = `
+                    <td>${parking.ticketId}</td>
+                    <td>${parking.vehicleType === 'car' ? '🚗' : '🏍️'} ${parking.vehicleNumber}</td>
+                    <td>${parking.slot}</td>
+                    <td>${duration}</td>
+                    <td>
+                        <button class="btn btn-sm btn-danger checkout-btn" data-ticket="${parking.ticketId}">Check Out</button>
+                        <button class="btn btn-sm btn-warning edit-btn" data-ticket="${parking.ticketId}">Edit</button>
+                        <button class="btn btn-sm btn-info bill-btn" data-ticket="${parking.ticketId}">Bill</button>
+                    </td>
+                `;
+
+                activeParkingsTable.appendChild(row);
+            });
+
+            document.querySelectorAll('.checkout-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    openCheckoutModal(this.dataset.ticket);
+                });
+            });
+
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    editParking(this.dataset.ticket);
+                });
+            });
+
+            document.querySelectorAll('.bill-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    generateBillPreview(this.dataset.ticket);
+                });
+            });
+        }
+
+        function renderInvoiceHistory() {
+            const invoiceHistoryTable = document.getElementById('invoice-history');
+            const searchTerm = document.getElementById('search-invoice').value.toLowerCase();
+
+            invoiceHistoryTable.innerHTML = '';
+
+            const filteredInvoices = state.invoices.filter(invoice =>
+                invoice.vehicleNumber.toLowerCase().includes(searchTerm) ||
+                invoice.ticketId.toLowerCase().includes(searchTerm) ||
+                invoice.invoiceId.toLowerCase().includes(searchTerm)
+            );
+
+            if (filteredInvoices.length === 0) {
+                invoiceHistoryTable.innerHTML = '<tr><td colspan="5" style="text-align: center;">No invoice history</td></tr>';
+                return;
+            }
+
+            filteredInvoices.forEach(invoice => {
+                const row = document.createElement('tr');
+
+                row.innerHTML = `
+                    <td>${invoice.invoiceId}</td>
+                    <td>${invoice.vehicleType === 'car' ? '🚗' : '🏍️'} ${invoice.vehicleNumber}</td>
+                    <td>${formatDate(invoice.checkOutTime)}</td>
+                    <td>₹${invoice.totalAmount}</td>
+                    <td>
+                        <button class="btn btn-sm btn-info view-bill-btn" data-invoice="${invoice.invoiceId}">View</button>
+                        <button class="btn btn-sm btn-primary reprint-bill-btn" data-invoice="${invoice.invoiceId}">Reprint</button>
+                    </td>
+                `;
+
+                invoiceHistoryTable.appendChild(row);
+            });
+
+            document.querySelectorAll('.view-bill-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    viewInvoice(this.dataset.invoice);
+                });
+            });
+
+            document.querySelectorAll('.reprint-bill-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    reprintInvoice(this.dataset.invoice);
+                });
+            });
+        }
+
+        function handleCheckIn(e) {
+            e.preventDefault();
+
+            if (!validateCheckInForm()) {
+                return;
+            }
+
+            const vehicleType = document.querySelector('input[name="vehicle-type"]:checked').value;
+            const vehicleNumber = document.getElementById('vehicle-number').value.toUpperCase();
+            const locationSelect = document.getElementById('location');
+            const location = locationSelect.value === 'other' ?
+                document.getElementById('custom-location').value :
+                locationSelect.value;
+            const checkInTime = document.getElementById('checkin-time').value;
+            const selectedSlot = document.querySelector('.slot.selected');
+            const notes = document.getElementById('notes').value;
+
+            if (!selectedSlot) {
+                showError('slot-error', 'Please select an available parking slot');
+                return;
+            }
+
+            const slot = selectedSlot.dataset.slot;
+
+            const ticketId = generateTicketId();
+
+            const parking = {
+                ticketId,
+                vehicleType,
+                vehicleNumber,
+                location,
+                slot: parseInt(slot),
+                checkInTime,
+                notes,
+                checkedOut: false,
+                checkOutTime: null,
+                amount: 0
+            };
+
+            state.parkings.push(parking);
+
+            if (state.slots[location]) {
+                state.slots[location][slot] = {
+                    available: false,
+                    ticketId
+                };
+            }
+
+            saveData();
+
+            showSuccessModal(parking);
+
+            document.getElementById('checkin-form').reset();
+            document.getElementById('checkin-time').value = getCurrentDateTime();
+            document.getElementById('custom-location').style.display = 'none';
+
+            renderParkingForm();
+            renderActiveParkings();
+            renderDashboard();
+        }
+
+        function validateCheckInForm() {
+            let isValid = true;
+
+            const vehicleNumber = document.getElementById('vehicle-number').value;
+            if (!vehicleNumber) {
+                showError('vehicle-number-error', 'Vehicle number is required');
+                isValid = false;
+            } else if (!VEHICLE_NUMBER_PATTERN.test(vehicleNumber)) {
+                showError('vehicle-number-error', 'Please enter a valid vehicle number (e.g. DL01AB1234)');
+                isValid = false;
+            } else {
+                hideError('vehicle-number-error');
+            }
+
+            const locationSelect = document.getElementById('location');
+            if (!locationSelect.value) {
+                isValid = false;
+            }
+
+            if (locationSelect.value === 'other') {
+                const customLocation = document.getElementById('custom-location').value;
+                if (!customLocation) {
+                    isValid = false;
+                }
+            }
+
+            return isValid;
+        }
+
+        function showError(errorId, message) {
+            const errorElement = document.getElementById(errorId);
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+
+        function hideError(errorId) {
+            const errorElement = document.getElementById(errorId);
+            errorElement.style.display = 'none';
+        }
+
+        function generateTicketId() {
+            const timestamp = new Date().getTime().toString().slice(-6);
+            const random = Math.random().toString(36).substring(2, 5).toUpperCase();
+            return `TKT${timestamp}${random}`;
+        }
+
+        function generateInvoiceId() {
+            const timestamp = new Date().getTime().toString().slice(-6);
+            const random = Math.random().toString(36).substring(2, 5).toUpperCase();
+            return `INV${timestamp}${random}`;
+        }
+
+        function showSuccessModal(parking) {
+            document.getElementById('success-ticket-id').textContent = parking.ticketId;
+            document.getElementById('success-vehicle-number').textContent = parking.vehicleNumber;
+            document.getElementById('success-slot').textContent = parking.slot;
+            document.getElementById('success-checkin').textContent = formatDateTime(parking.checkInTime);
+
+            document.getElementById('success-modal').classList.add('active');
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('success-modal').classList.remove('active');
+        }
+
+        function openCheckoutModal(ticketId) {
+            const parking = state.parkings.find(p => p.ticketId === ticketId);
+            if (!parking) return;
+
+            document.getElementById('checkout-ticket-id').value = ticketId;
+            document.getElementById('checkout-time').value = getCurrentDateTime();
+
+            const checkOutTime = new Date();
+            const duration = calculateDuration(parking.checkInTime, checkOutTime, true);
+            const charges = calculateCharges(parking.vehicleType, parking.checkInTime, checkOutTime);
+
+            document.getElementById('checkout-summary').innerHTML = `
+                <div class="card" style="margin-bottom: 1rem;">
+                    <h3>Checkout Summary</h3>
+                    <p><strong>Vehicle:</strong> ${parking.vehicleNumber} (${parking.vehicleType})</p>
+                    <p><strong>Location:</strong> ${parking.location}, Slot ${parking.slot}</p>
+                    <p><strong>Check In:</strong> ${formatDateTime(parking.checkInTime)}</p>
+                    <p><strong>Check Out:</strong> ${formatDateTime(checkOutTime)}</p>
+                    <p><strong>Duration:</strong> ${duration}</p>
+                    <p><strong>Estimated Charges:</strong> ₹${charges.totalAmount}</p>
+                </div>
+            `;
+
+            document.getElementById('checkout-modal').classList.add('active');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.remove('active');
+        }
+
+        function confirmCheckout() {
+            const ticketId = document.getElementById('checkout-ticket-id').value;
+            const checkOutTime = document.getElementById('checkout-time').value;
+
+            const parkingIndex = state.parkings.findIndex(p => p.ticketId === ticketId);
+            if (parkingIndex === -1) return;
+
+            state.parkings[parkingIndex].checkedOut = true;
+            state.parkings[parkingIndex].checkOutTime = checkOutTime;
+
+            const charges = calculateCharges(
+                state.parkings[parkingIndex].vehicleType,
+                state.parkings[parkingIndex].checkInTime,
+                checkOutTime
+            );
+
+            state.parkings[parkingIndex].amount = charges.totalAmount;
+            state.parkings[parkingIndex].duration = charges.duration;
+            state.parkings[parkingIndex].durationHours = charges.durationHours;
+
+            const parking = state.parkings[parkingIndex];
+            if (state.slots[parking.location]) {
+                state.slots[parking.location][parking.slot] = {
+                    available: true,
+                    ticketId: null
+                };
+            }
+
+            const invoice = {
+                invoiceId: generateInvoiceId(),
+                ...parking,
+                baseAmount: charges.baseAmount,
+                taxAmount: charges.taxAmount,
+                totalAmount: charges.totalAmount
+            };
+
+            state.invoices.push(invoice);
+
+            saveData();
+
+            closeCheckoutModal();
+
+            showToast('Vehicle checked out successfully!', 'success');
+
+            renderActiveParkings();
+            renderDashboard();
+            renderInvoiceHistory();
+
+            generateBillPreview(invoice.ticketId, invoice.invoiceId);
+
+            window.location.hash = 'bill';
+        }
+
+        function calculateCharges(vehicleType, checkInTime, checkOutTime) {
+            const rates = RATES[vehicleType];
+            const durationMs = new Date(checkOutTime) - new Date(checkInTime);
+            const durationHours = Math.ceil(durationMs / (1000 * 60 * 60)); // Round up to nearest hour
+
+            let baseAmount;
+            if (durationHours <= 1) {
+                baseAmount = rates.firstHour;
+            } else {
+                baseAmount = rates.firstHour + (rates.subsequentHour * (durationHours - 1));
+            }
+
+            const taxAmount = (baseAmount * TAX_RATE) / 100;
+            const totalAmount = baseAmount + taxAmount;
+
+            return {
+                duration: formatDuration(durationMs),
+                durationHours,
+                baseAmount,
+                taxAmount,
+                totalAmount: Math.round(totalAmount)
+            };
+        }
+
+        function editParking(ticketId) {
+            showToast('Edit feature coming soon!', 'info');
+        }
+
+        function generateBillPreview(ticketId, invoiceId = null) {
+            let parking;
+
+            if (invoiceId) {
+                const invoice = state.invoices.find(i => i.invoiceId === invoiceId);
+                if (invoice) {
+                    parking = invoice;
+                }
+            } else {
+                parking = state.parkings.find(p => p.ticketId === ticketId);
+            }
+
+            if (!parking) return;
+
+            let charges;
+            if (parking.checkedOut) {
+                charges = {
+                    duration: parking.duration,
+                    durationHours: parking.durationHours,
+                    baseAmount: parking.baseAmount,
+                    taxAmount: parking.taxAmount,
+                    totalAmount: parking.totalAmount
+                };
+            } else {
+                charges = calculateCharges(
+                    parking.vehicleType,
+                    parking.checkInTime,
+                    new Date()
+                );
+            }
+
+            document.getElementById('preview-invoice-id').textContent = parking.invoiceId || 'N/A';
+            document.getElementById('preview-ticket-id').textContent = parking.ticketId;
+            document.getElementById('preview-vehicle-number').textContent = parking.vehicleNumber;
+            document.getElementById('preview-vehicle-type').textContent = parking.vehicleType.charAt(0).toUpperCase() + parking.vehicleType.slice(1);
+            document.getElementById('preview-date').textContent = formatDate(parking.checkedOut ? parking.checkOutTime : new Date());
+            document.getElementById('preview-location').textContent = parking.location;
+            document.getElementById('preview-slot').textContent = parking.slot;
+            document.getElementById('preview-payment-status').textContent = parking.checkedOut ? 'Paid' : 'Pending';
+
+            document.getElementById('preview-hours').textContent = charges.durationHours;
+            document.getElementById('preview-rate').textContent = `₹${RATES[parking.vehicleType].firstHour} (first hour) + ₹${RATES[parking.vehicleType].subsequentHour}/hour`;
+            document.getElementById('preview-base-amount').textContent = `₹${charges.baseAmount}`;
+            document.getElementById('preview-tax').textContent = `₹${Math.round(charges.taxAmount)}`;
+            document.getElementById('preview-total').textContent = `₹${charges.totalAmount}`;
+
+            document.getElementById('preview-checkin').textContent = formatDateTime(parking.checkInTime);
+            document.getElementById('preview-checkout').textContent = parking.checkedOut ?
+                formatDateTime(parking.checkOutTime) : 'Not checked out yet';
+            document.getElementById('preview-duration').textContent = charges.duration;
+
+            document.getElementById('bill-preview').dataset.ticketId = parking.ticketId;
+            if (parking.invoiceId) {
+                document.getElementById('bill-preview').dataset.invoiceId = parking.invoiceId;
+            }
+        }
+
+        function viewInvoice(invoiceId) {
+            generateBillPreview(null, invoiceId);
+        }
+
+        function reprintInvoice(invoiceId) {
+            generateBillPreview(null, invoiceId);
+            setTimeout(() => {
+                printBill();
+            }, 500);
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+
+            if (!validateContactForm()) {
+                return;
+            }
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            const subject = `Contact Form Submission from ${name}`;
+            const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0AMessage:%0D%0A${message}`;
+            const mailtoLink = `mailto:info@parkingpro.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+
+            window.location.href = mailtoLink;
+
+            showToast('Contact form submitted successfully!', 'success');
+
+            document.getElementById('contact-form').reset();
+        }
+
+        function validateContactForm() {
+            let isValid = true;
+
+            const name = document.getElementById('name').value;
+            if (!name) {
+                showError('name-error', 'Name is required');
+                isValid = false;
+            } else {
+                hideError('name-error');
+            }
+
+            const email = document.getElementById('email').value;
+            if (!email) {
+                showError('email-error', 'Email is required');
+                isValid = false;
+            } else if (!isValidEmail(email)) {
+                showError('email-error', 'Please enter a valid email address');
+                isValid = false;
+            } else {
+                hideError('email-error');
+            }
+
+            const message = document.getElementById('message').value;
+            if (!message) {
+                showError('message-error', 'Message is required');
+                isValid = false;
+            } else {
+                hideError('message-error');
+            }
+
+            return isValid;
+        }
+
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function showToast(message, type = 'info') {
+            const toastContainer = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+
+            const icon = type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️';
+
+            toast.innerHTML = `
+                <div class="toast-icon">${icon}</div>
+                <div class="toast-message">${message}</div>
+            `;
+
+            toastContainer.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        toast.parentNode.removeChild(toast);
+                    }
+                }, 300);
+            }, 5000);
+        }
+
+        function generatePDF() {
+            showToast('PDF generation would require jsPDF library. This is a demo feature.', 'info');            // doc.text('Parking Pro Bill', 20, 20);
+        }
+
+        function printBill() {
+            window.print();
+        }
+
+        function copyBillToClipboard() {
+            const billElement = document.getElementById('bill-preview');
+            const billText = billElement.innerText;
+
+            navigator.clipboard.writeText(billText).then(() => {
+                showToast('Bill copied to clipboard!', 'success');
+            }).catch(err => {
+                showToast('Failed to copy bill to clipboard', 'error');
+            });
+        }
+
+        function emailBill() {
+            const billElement = document.getElementById('bill-preview');
+            const billText = billElement.innerText;
+
+            const subject = 'Parking Pro Bill';
+            const body = `Please find your parking bill below:%0D%0A%0D%0A${encodeURIComponent(billText)}`;
+            const mailtoLink = `mailto:?subject=${encodeURIComponent(subject)}&body=${body}`;
+
+            window.location.href = mailtoLink;
+        }
+
+        function resetDemoData() {
+            if (confirm('Are you sure you want to reset all demo data? This action cannot be undone.')) {
+                localStorage.clear();
+                state = {
+                    parkings: [],
+                    invoices: [],
+                    slots: initializeSlots()
+                };
+                saveData();
+
+                renderDashboard();
+                renderParkingForm();
+                renderActiveParkings();
+                renderInvoiceHistory();
+
+                showToast('Demo data reset successfully!', 'success');
+            }
+        }
+
+        function updateLiveTimers() {
+            const activeParkings = state.parkings.filter(p => !p.checkedOut);
+
+            if (activeParkings.length > 0) {
+                renderActiveParkings();
+
+                if (window.location.hash === '#home' || window.location.hash === '') {
+                    renderDashboard();
+                }
+            }
+
+            setTimeout(updateLiveTimers, 30000); 
+        }
+
+
+        function getCurrentDateTime() {
+            const now = new Date();
+            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+            return now.toISOString().slice(0, 16);
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-IN');
+        }
+
+        function formatDateTime(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleString('en-IN');
+        }
+
+        function calculateDuration(start, end, inHours = false) {
+            const startDate = new Date(start);
+            const endDate = new Date(end);
+            const durationMs = endDate - startDate;
+
+            return formatDuration(durationMs, inHours);
+        }
+
+        function formatDuration(durationMs, inHours = false) {
+            if (inHours) {
+                const hours = Math.ceil(durationMs / (1000 * 60 * 60));
+                return `${hours} hour${hours !== 1 ? 's' : ''}`;
+            }
+
+            const seconds = Math.floor(durationMs / 1000);
+            const minutes = Math.floor(seconds / 60);
+            const hours = Math.floor(minutes / 60);
+            const days = Math.floor(hours / 24);
+
+            if (days > 0) {
+                return `${days} day${days !== 1 ? 's' : ''} ${hours % 24} hour${hours % 24 !== 1 ? 's' : ''}`;
+            } else if (hours > 0) {
+                return `${hours} hour${hours !== 1 ? 's' : ''} ${minutes % 60} minute${minutes % 60 !== 1 ? 's' : ''}`;
+            } else {
+                return `${minutes} minute${minutes !== 1 ? 's' : ''}`;
+            }
+        }
+    </script>
+</body>
+
+</html>
